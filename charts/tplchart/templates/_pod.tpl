@@ -60,7 +60,10 @@ metadata:
   {{- end }}
 spec:
   {{- include "common.images.renderPullSecrets" (dict "images" $images "context" .context) | nindent 2 }}
-  automountServiceAccountToken: {{ $Values.automountServiceAccountToken | default true }}
+  automountServiceAccountToken: {{ include "tplchart.utils.boolDefault" (dict "value" $Values.automountServiceAccountToken "default" true) }}
+  {{- if kindIs "bool" $Values.enableServiceLinks }}
+  enableServiceLinks: {{ $Values.enableServiceLinks }}
+  {{- end }}
   {{- if or $Args.initContainers $Values.initContainers }}
   initContainers:
     {{- if $Args.initContainers }}

@@ -40,3 +40,16 @@ Render a value to YAML, unless it's a string (already rendered as YAML).
 {{ toYaml . }}
 {{- end -}}
 {{- end -}}
+
+{{/*
+Render a boolean value, or the default when the value is not a boolean.
+Unlike `default`, an explicit false is kept.
+{{ include "tplchart.utils.boolDefault" (dict "value" .Values.enabled "default" true) }}
+*/}}
+{{- define "tplchart.utils.boolDefault" -}}
+{{- if kindIs "bool" .value -}}
+{{- .value -}}
+{{- else -}}
+{{- .default -}}
+{{- end -}}
+{{- end -}}

@@ -22,7 +22,7 @@ metadata:
   annotations:
     {{- include "tplchart.utils.renderDicts" (dict "values" (list $Args.annotations $Values.serviceAccount.annotations .context.Values.commonAnnotations) "context" .context) | nindent 4 -}}
   {{- end }}
-automountServiceAccountToken: {{ $Values.serviceAccount.automountServiceAccountToken | default true }}
+automountServiceAccountToken: {{ include "tplchart.utils.boolDefault" (dict "value" $Values.serviceAccount.automountServiceAccountToken "default" true) }}
 {{- if $Args.imagePullSecrets -}}
 {{- include "tplchart.utils.renderYaml" $Args.imagePullSecrets -}}
 {{- end -}}

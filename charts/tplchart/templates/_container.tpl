@@ -70,8 +70,8 @@ securityContext: {{- . | toYaml | nindent 2 }}
 {{- if empty $image }}
 {{- fail "image is required: provide image in values or chart args" }}
 {{- end }}
-image: {{ include "common.images.image" (dict "imageRoot" $image "global" .context.Values.global) }}
-imagePullPolicy: {{ $image.pullPolicy | default (eq $image.tag "latest" | ternary "Always" "IfNotPresent") }}
+image: {{ include "common.images.image" (dict "imageRoot" $image "global" .context.Values.global "chart" .context.Chart) }}
+imagePullPolicy: {{ $image.pullPolicy | default (eq ($image.tag | toString) "latest" | ternary "Always" "IfNotPresent") }}
 {{- if $Args.command }}
 command:
   {{- include "tplchart.containers.cmd" $Args.command | nindent 2 }}
